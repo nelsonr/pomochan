@@ -15,7 +15,8 @@
         "title": "Pomochan",
         "width": 345,
         "height": 500,
-        "resizable": false
+        "resizable": false,
+        "backgroundColor": "#024b41"
       }
     ],
     "security": {
