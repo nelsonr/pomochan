@@ -27,17 +27,14 @@ fn start_timer(app: tauri::AppHandle) {
         handle.abort();
     }
 
+    let target_time = Timestamp::now().as_seconds() + TIMER_DURATION_SECS;
+
     state.timer_running = true;
-    state.timer_target_time = Timestamp::now().as_seconds() + TIMER_DURATION_SECS;
+    state.timer_target_time = target_time;
     state.timer_task = Some(tauri::async_runtime::spawn(async move {
         loop {
             tokio::time::sleep(Duration::from_secs(1)).await;
 
-            let target_time = {
-                let state_mutex = app_handle.state::<Mutex<AppState>>();
-                let state = state_mutex.lock().unwrap();
-                state.timer_target_time
-            };
             let remaining_time = target_time - Timestamp::now().as_seconds();
 
             if remaining_time <= 0 {
